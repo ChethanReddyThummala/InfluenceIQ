@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>InfluenceIQ is a Salesforce-based application designed to manage and analyze social media influencers. It calculates influencer scores based on followers, engagement, platform, and niche. It provides a leaderboard with search and filtering options, along</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>InfluenceIQ</label>
+    <navType>Standard</navType>
+    <tabs>InfluenceIQ_Leaderboard</tabs>
+    <tabs>influencer__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>InfluenceIQ_UtilityBar</utilityBar>
+</CustomApplication>
