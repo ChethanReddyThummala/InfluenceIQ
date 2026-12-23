@@ -1,57 +1,124 @@
-# Salesforce DX Project
+# InfluenceIQ – Influencer Performance & Analytics Platform
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+## Project Overview
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+InfluenceIQ is a Salesforce-based influencer performance management and analytics platform designed to evaluate influencer performance and present insights through an interactive leaderboard.
 
-## Prerequisites
+The application uses Salesforce Apex for backend processing and Lightning Web Components (LWC) for displaying influencer performance data. Chart.js is integrated to provide visual analytics through interactive charts.
 
-Before you start, make sure you have:
+## Objectives
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+- Manage and evaluate influencer performance.
+- Calculate influencer performance scores using Apex.
+- Display influencer rankings through a centralized leaderboard.
+- Provide filtering and search functionality.
+- Visualize influencer analytics using charts.
+- Automate scoring operations using Salesforce asynchronous Apex.
+
+## Key Features
+
+### 1. Influencer Leaderboard
+- Displays influencer performance rankings.
+- Retrieves records using an Apex controller.
+- Supports searching and filtering.
+- Provides a centralized view of influencer performance.
+
+### 2. Influencer Scoring Engine
+- Calculates influencer performance scores.
+- Uses reusable Apex business logic.
+- Supports automated score processing.
+
+### 3. Interactive Analytics Dashboard
+- Built using Lightning Web Components.
+- Integrates Chart.js for graphical representation.
+- Displays performance insights through charts.
+- Supports platform and niche-based filtering.
+
+### 4. Automated Processing
+The project includes:
+- Batch Apex
+- Queueable Apex
+- Scheduled Apex
+
+These components support asynchronous and scheduled scoring operations.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Salesforce Platform | Application platform |
+| Apex | Backend business logic |
+| Lightning Web Components | User interface |
+| Chart.js | Data visualization |
+| SOQL | Salesforce data retrieval |
+| Salesforce CLI | Development and deployment |
+| Git & GitHub | Version control |
 
 ## Project Structure
 
-Your DX project follows this structure:
+```text
+InfluenceIQ/
+├── force-app/
+│   └── main/default/
+│       ├── classes/
+│       │   ├── InfluencerLeaderboardController.cls
+│       │   ├── InfluencerScoringService.cls
+│       │   ├── InfluencerScoreBatch.cls
+│       │   ├── InfluencerScoreQueueable.cls
+│       │   ├── InfluencerScoreScheduler.cls
+│       │   └── Test Classes
+│       ├── lwc/
+│       │   └── influencerLeaderboard/
+│       │       ├── influencerLeaderboard.html
+│       │       └── influencerLeaderboard.js
+│       └── staticresources/
+│           └── ChartJS.zip
+├── config/
+├── scripts/
+├── package.json
+├── sfdx-project.json
+└── README.md
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Testing and Validation
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+The project includes Apex test classes to validate its backend functionality.
 
-## Get Started
+- InfluencerScoringServiceTest – 8 tests passed.
+- InfluencerScoreBatchTest – 1 test passed.
+- InfluencerLeaderboardControllerTest – 1 test passed.
+- InfluencerScoreAutomationTest – 2 tests passed.
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+**Overall Test Results:**
+- Total tests: 13
+- Passed: 13
+- Failed: 0
+- Test success rate: 100%
 
-## Common Salesforce CLI Commands
+The leaderboard was also manually validated using platform, niche, search, and clear-filter options. Both dashboard charts were verified.
 
-Here are common CLI commands that you'll use the most:
+## Development Environment
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+- Salesforce Developer Edition
+- Salesforce CLI
+- Visual Studio Code
+- Salesforce Extension Pack
+- GitHub
 
-## Use Agentforce Vibes to Build Lightning Apps
+## Future Enhancements
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+- Integration with social media platforms.
+- Real-time influencer engagement analytics.
+- Advanced performance reporting.
+- AI-powered influencer recommendations.
+- Campaign performance tracking.
 
-## Additional Resources
+## Conclusion
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+InfluenceIQ demonstrates how Salesforce can be used to develop an influencer performance and analytics platform. By combining Apex automation, Lightning Web Components, and Chart.js, the project provides a centralized solution for influencer scoring, ranking, and performance visualization.
+
+---
+
+**Project Name:** InfluenceIQ  
+**Platform:** Salesforce  
+**Repository:** [GitHub – InfluenceIQ](https://github.com/ChethanReddyThummala/InfluenceIQ)
