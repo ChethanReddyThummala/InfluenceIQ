@@ -1,9 +1,6 @@
-
 <template>
     <lightning-card title="InfluenceIQ Leaderboard" icon-name="standard:people">
-
         <div class="slds-p-around_medium">
-
             <lightning-input
                 label="Search Influencer"
                 type="search"
@@ -20,7 +17,6 @@
                         onchange={handlePlatformChange}>
                     </lightning-combobox>
                 </div>
-
                 <div class="slds-col slds-size_1-of-2">
                     <lightning-combobox
                         label="Filter by Niche"
@@ -32,9 +28,7 @@
             </div>
 
             <div class="slds-m-top_medium">
-                <lightning-button
-                    label="Clear Filters"
-                    onclick={handleClear}>
+                <lightning-button label="Clear Filters" onclick={handleClear}>
                 </lightning-button>
             </div>
 
@@ -58,24 +52,17 @@
 
             <div class="slds-m-top_large">
                 <h2 class="slds-text-heading_medium slds-m-bottom_medium">
-                    Influencer Details
+                    Influencer Leaderboard
                 </h2>
-
-                <template for:each={filteredInfluencers} for:item="influencer">
-                    <div key={influencer.Id} class="slds-box slds-m-bottom_small">
-                        <p><strong>{influencer.Name}</strong></p>
-                        <p>Influence Score: {influencer.Influence__c}</p>
-                        <p>Followers: {influencer.Fo__c}</p>
-                        <p>Engagement: {influencer.Engage__c}</p>
-                        <p>Platform: {influencer.Platform__c}</p>
-                        <p>Niche: {influencer.Nic__c}</p>
-                    </div>
-                </template>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredInfluencers}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
 
                 <template if:false={filteredInfluencers.length}>
-                    <p class="slds-p-around_medium">
-                        No influencers found.
-                    </p>
+                    <p class="slds-p-around_medium">No influencers found.</p>
                 </template>
             </div>
 
@@ -84,7 +71,6 @@
                     Unable to load leaderboard or charts.
                 </p>
             </template>
-
         </div>
     </lightning-card>
 </template>

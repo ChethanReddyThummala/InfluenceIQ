@@ -122,3 +122,19 @@ InfluenceIQ demonstrates how Salesforce can be used to develop an influencer per
 **Project Name:** InfluenceIQ  
 **Platform:** Salesforce  
 **Repository:** [GitHub – InfluenceIQ](https://github.com/ChethanReddyThummala/InfluenceIQ)
+
+## Leaderboard LWC – Chart.js and Datatable
+
+The InfluenceIQ Leaderboard Lightning Web Component provides:
+- Influencer search by name.
+- Platform and niche filters with a Clear Filters option.
+- Interactive Chart.js bar charts comparing influence scores and followers.
+- Salesforce lightning-datatable displaying influencer name, platform, niche, followers, engagement, and influence score.
+- Automatic chart updates when filters or search criteria change.
+
+The component retrieves leaderboard records through the Apex `InfluencerLeaderboardController` and loads Chart.js from the `ChartJS` static resource.
+
+To deploy the component:
+```bash
+sf project deploy start --metadata LightningComponentBundle:influencerLeaderboard --target-org InfluenceIQ --wait 10
+

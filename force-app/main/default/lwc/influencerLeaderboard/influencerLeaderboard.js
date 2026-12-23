@@ -51,6 +51,17 @@ export default class InfluencerLeaderboard extends LightningElement {
             });
     }
 
+    get columns() {
+        return [
+            { label: 'Influencer Name', fieldName: 'Name', type: 'text' },
+            { label: 'Platform', fieldName: 'Platform__c', type: 'text' },
+            { label: 'Niche', fieldName: 'Nic__c', type: 'text' },
+            { label: 'Followers', fieldName: 'Fo__c', type: 'number' },
+            { label: 'Engagement', fieldName: 'Engage__c', type: 'number' },
+            { label: 'Influence Score', fieldName: 'Influence__c', type: 'number' }
+        ];
+    }
+
     get platformOptions() {
         return [
             { label: 'All Platforms', value: 'All' },
