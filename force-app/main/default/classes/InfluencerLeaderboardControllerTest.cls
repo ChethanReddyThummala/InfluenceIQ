@@ -22,13 +22,13 @@ private class InfluencerLeaderboardControllerTest {
             InfluencerLeaderboardController.getLeaderboard();
         Test.stopTest();
 
-        System.assertEquals(10, results.size(),
+        Assert.areEqual(10, results.size(),
             'Leaderboard should return a maximum of 10 records.');
 
-        System.assertEquals('Controller Test 12', results[0].Name,
+        Assert.areEqual('Controller Test 12', results[0].Name,
             'Highest scoring influencer should appear first.');
 
-        System.assertEquals('Controller Test 3', results[9].Name,
+        Assert.areEqual('Controller Test 3', results[9].Name,
             'Tenth highest scoring influencer should appear last.');
     }
 }

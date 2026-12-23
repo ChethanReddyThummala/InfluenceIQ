@@ -24,7 +24,7 @@ private class InfluencerScoreBatchTest {
             WHERE Id = :influencer.Id
         ];
 
-        System.assertEquals(
+        Assert.areEqual(
             Decimal.valueOf('31.50'),
             result.Influence__c,
             'Batch should calculate and save the correct influence score.'

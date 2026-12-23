@@ -8,7 +8,7 @@ public class InfluencerScoringServiceTest {
         Influencer_Scoring_Weights__mdt weights =
             Influencer_Scoring_Weights__mdt.getInstance('Default');
 
-        System.assertNotEquals(
+        Assert.areNotEqual(
             null,
             weights,
             'Default scoring metadata must exist.'
@@ -40,7 +40,7 @@ public class InfluencerScoringServiceTest {
             InfluencerScoringService.calculateScore(influencer);
         Test.stopTest();
 
-        System.assertEquals(
+        Assert.areEqual(
             Decimal.valueOf('31.50'),
             score
         );
@@ -64,8 +64,8 @@ public class InfluencerScoringServiceTest {
             WHERE Id = :influencer.Id
         ];
 
-        System.assertEquals(Decimal.valueOf('31.50'), score);
-        System.assertEquals(
+        Assert.areEqual(Decimal.valueOf('31.50'), score);
+        Assert.areEqual(
             Decimal.valueOf('31.50'),
             updatedInfluencer.Influence__c
         );
@@ -76,10 +76,10 @@ public class InfluencerScoringServiceTest {
 
         try {
             InfluencerScoringService.calculateScore(null);
-            System.assert(false, 'Expected ScoringException.');
+            Assert.isTrue(false, 'Expected ScoringException.');
         }
         catch (InfluencerScoringService.ScoringException e) {
-            System.assert(e.getMessage().contains('cannot be null'));
+            Assert.isTrue(e.getMessage().contains('cannot be null'));
         }
     }
 
@@ -88,10 +88,10 @@ public class InfluencerScoringServiceTest {
 
         try {
             InfluencerScoringService.updateInfluencerScore(null);
-            System.assert(false, 'Expected ScoringException.');
+            Assert.isTrue(false, 'Expected ScoringException.');
         }
         catch (InfluencerScoringService.ScoringException e) {
-            System.assert(e.getMessage().contains('cannot be null'));
+            Assert.isTrue(e.getMessage().contains('cannot be null'));
         }
     }
 
@@ -113,7 +113,7 @@ public class InfluencerScoringServiceTest {
             WHERE Id = :influencer.Id
         ];
 
-        System.assertEquals(
+        Assert.areEqual(
             Decimal.valueOf('46.50'),
             updatedInfluencer.Influence__c
         );
@@ -134,7 +134,7 @@ public class InfluencerScoringServiceTest {
             InfluencerScoringService.calculateScore(influencer);
         Test.stopTest();
 
-        System.assertEquals(Decimal.valueOf('100.00'), score);
+        Assert.areEqual(Decimal.valueOf('100.00'), score);
     }
 
     @IsTest
@@ -152,7 +152,7 @@ public class InfluencerScoringServiceTest {
             InfluencerScoringService.calculateScore(influencer);
         Test.stopTest();
 
-        System.assertEquals(Decimal.valueOf('0.00'), score);
+        Assert.areEqual(Decimal.valueOf('0.00'), score);
     }
 
     @IsTest
@@ -170,6 +170,6 @@ public class InfluencerScoringServiceTest {
             InfluencerScoringService.calculateScore(influencer);
         Test.stopTest();
 
-        System.assertEquals(Decimal.valueOf('88.00'), score);
+        Assert.areEqual(Decimal.valueOf('88.00'), score);
     }
 }

@@ -18,8 +18,8 @@ private class InfluencerScoreAutomationTest {
             WHERE Id = :jobId
         ];
 
-        System.assertEquals('Completed', job.Status);
-        System.assertEquals('Queueable', job.JobType);
+        Assert.areEqual('Completed', job.Status);
+        Assert.areEqual('Queueable', job.JobType);
     }
 
     @IsTest
@@ -41,7 +41,7 @@ private class InfluencerScoreAutomationTest {
             WHERE Id = :jobId
         ];
 
-        System.assertNotEquals(
+        Assert.areNotEqual(
             null,
             scheduledJob.Id,
             'Scheduler job should be created successfully.'
